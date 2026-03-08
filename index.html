@@ -3,446 +3,485 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tenerife '26 - Guía de Amigas</title>
-    
-    <!-- PWA / Mobile Meta Tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1d3124">
-    
-    <!-- Tailwind CSS -->
+    <title>Tenerife Road Trip 2026 🌴</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        h1, h2, h3, .nav-btn { font-family: 'Poppins', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
         
-        .page { display: none; }
-        .page.active { display: block; animation: fadeIn 0.3s ease-out; }
-        .day-content { display: none; }
-        .day-content.active { display: block; }
-        
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
-        .nav-btn.active { background-color: #ff7f50; color: white; border-color: #ff7f50; box-shadow: 0 4px 12px rgba(255,127,80,0.3); }
-        .tab-btn.active { color: #ff7f50; border-bottom: 3px solid #ff7f50; }
+        :root {
+            --primary: #0284c7;
+            --bg: #f8fafc;
+        }
 
-        .details { max-height: 0; overflow: hidden; transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .location-card.open .details { max-height: 2500px; padding-top: 16px; }
-        .location-card.open .chevron { transform: rotate(180deg); }
-        .chevron { transition: transform 0.3s ease; }
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg);
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        .timeline-item { position: relative; padding-left: 20px; border-left: 2px solid #e2e8f0; margin-bottom: 20px; }
-        .timeline-time { font-size: 10px; font-weight: bold; color: #ff7f50; text-transform: uppercase; margin-bottom: 2px; }
-        .timeline-text { font-size: 13px; color: #334155; line-height: 1.5; }
-        
-        .drive-tag { display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; color: #64748b; padding: 4px 12px; border-radius: 12px; font-size: 10px; font-weight: bold; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-        .hotel-tag { background: #1d3124; color: white; border: none; }
-        .departure-banner { background: linear-gradient(135deg, #1d3124 0%, #2d4a37 100%); color: white; padding: 18px; border-radius: 24px; margin-bottom: 20px; border-left: 6px solid #ff7f50; }
+        .accordion-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .accordion-content.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .tab-active {
+            color: white !important;
+            background-color: #0284c7 !important;
+            transform: scale(1.05);
+        }
+
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+        .rotated {
+            transform: rotate(180deg);
+        }
+
+        .drive-step {
+            border-left: 2px dashed #0284c7;
+            margin-left: 0.75rem;
+            padding-left: 1.25rem;
+            position: relative;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .drive-step::before {
+            content: '\f1b9';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: -10px;
+            top: 0;
+            background: var(--bg);
+            color: #0284c7;
+            font-size: 11px;
+            padding: 2px 0;
+        }
+
+        .time-tag {
+            display: inline-flex;
+            align-items: center;
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .point-item i {
+            margin-top: 3px;
+            color: #0284c7;
+            font-size: 10px;
+        }
+
+        .night-plan {
+            background: linear-gradient(to right, #1e293b, #334155);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 12px;
+        }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .accent-dot { width: 6px; height: 6px; background: #ff7f50; border-radius: 50%; display: inline-block; margin-right: 8px; flex-shrink: 0; }
-        
-        .poi-list { list-style: none; padding-left: 0; margin-top: 8px; }
-        .poi-list li { font-size: 12px; color: #475569; display: flex; align-items: start; margin-bottom: 6px; background: #f8fafc; padding: 8px; border-radius: 10px; }
-        
-        .tip-card { border-left: 4px solid #ff7f50; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 pb-32">
+<body class="pb-32">
 
-    <!-- Header Fijo -->
-    <header class="bg-[#1d3124] text-white p-6 sticky top-0 z-50 shadow-lg">
-        <div class="max-w-md mx-auto flex justify-between items-center">
-            <div>
-                <h1 class="text-xl font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-map-location-dot text-[#ff7f50]"></i> Tenerife '26
-                </h1>
-                <p class="text-[10px] uppercase tracking-widest opacity-60 font-semibold text-orange-200">Ruta Amigas • Mar 11-14</p>
-            </div>
-            <i class="fa-solid fa-user-group text-lg opacity-30"></i>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+        <div>
+            <h1 class="text-xl font-bold text-slate-900 leading-none">Tenerife 2026</h1>
         </div>
+        <i class="fas fa-map-location-dot text-sky-600 text-xl"></i>
     </header>
 
-    <main class="max-w-md mx-auto">
-        <!-- PÁGINA: ITINERARIO -->
-        <div id="page-itinerary" class="page active p-4">
+    <!-- Selector de Días -->
+    <div class="flex overflow-x-auto gap-3 px-6 py-4 no-scrollbar sticky top-[65px] z-40 bg-slate-50/95 backdrop-blur-sm border-b border-slate-100">
+        <button onclick="showDay('d1', this)" class="day-tab flex-shrink-0 px-5 py-3 rounded-xl bg-white shadow-sm font-bold text-xs text-slate-500 transition-all tab-active">MIE 11</button>
+        <button onclick="showDay('d2', this)" class="day-tab flex-shrink-0 px-5 py-3 rounded-xl bg-white shadow-sm font-bold text-xs text-slate-500 transition-all">JUE 12</button>
+        <button onclick="showDay('d3', this)" class="day-tab flex-shrink-0 px-5 py-3 rounded-xl bg-white shadow-sm font-bold text-xs text-slate-500 transition-all">VIE 13</button>
+        <button onclick="showDay('d4', this)" class="day-tab flex-shrink-0 px-5 py-3 rounded-xl bg-white shadow-sm font-bold text-xs text-slate-500 transition-all">SAB 14</button>
+    </div>
+
+    <main class="px-4 mt-4" id="main-content">
+
+        <!-- DÍA 1: MIÉRCOLES - COSTA NORTE -->
+        <section id="d1" class="day-section space-y-4">
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-4 text-white shadow-lg">
+                <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest opacity-60 mb-2">
+                    <span>Llegada y Zona Norte</span>
+                    <span>11 de Marzo</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                    <span class="text-2xl font-bold">08:20 <small class="text-[10px] font-normal opacity-50">Llegada TFN</small></span>
+                    <span class="text-2xl font-bold text-sky-400 text-right">Hotel <br><small class="text-[10px] font-normal opacity-50">Puerto Cruz</small></span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('m1')" class="w-full flex justify-between items-center p-4 bg-amber-50/40">
+                    <div class="text-left text-sm font-bold text-amber-800 uppercase">
+                        <i class="fas fa-sun mr-1"></i> Mañana: Vistas y Patrimonio
+                    </div>
+                    <i class="fas fa-chevron-down text-amber-300 rotate-icon" id="icon-m1"></i>
+                </button>
+                <div id="m1" class="accordion-content px-4 py-4 space-y-4 border-t border-amber-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Aeropuerto → Mirador (15 min)</div>
+                    <div>
+                        <span class="time-tag">10:30 - 11:30</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Mirador Los 500 Escalones</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-location-dot"></i> <strong>Ubicación:</strong> Zona de El Sauzal / La Matanza.</div>
+                            <div class="point-item"><i class="fas fa-camera"></i> Vistas espectaculares de los acantilados de la costa de Acentejo.</div>
+                            <div class="point-item"><i class="fas fa-stairs"></i> No hace falta bajarlos todos para la foto épica.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Mirador → La Orotava (20 min)</div>
+                    <div>
+                        <span class="time-tag">11:50 - 13:50</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">La Orotava</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-house"></i> <strong>Casa de los Balcones:</strong> Balcones de madera tallada.</div>
+                            <div class="point-item"><i class="fas fa-leaf"></i> <strong>Jardín Victoria:</strong> Jardines escalonados con vistas al Teide.</div>
+                            <div class="point-item"><i class="fas fa-church"></i> <strong>Plaza del Ayuntamiento:</strong> Centro neurálgico precioso.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('t1')" class="w-full flex justify-between items-center p-4 bg-sky-50/40">
+                    <div class="text-left text-sm font-bold text-sky-800 uppercase">
+                        <i class="fas fa-cloud-sun mr-1"></i> Tarde: Relax y Agatha Christie
+                    </div>
+                    <i class="fas fa-chevron-down text-sky-300 rotate-icon" id="icon-t1"></i>
+                </button>
+                <div id="t1" class="accordion-content px-4 py-4 space-y-4 border-t border-sky-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">La Orotava → Playa Bollullo (15 min)</div>
+                    <div>
+                        <span class="time-tag">14:15 - 17:00</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Playa El Bollullo</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-umbrella-beach"></i> Playa salvaje de arena negra pura.</div>
+                            <div class="point-item"><i class="fas fa-triangle-exclamation"></i> Acceso por camino estrecho, aparcamiento limitado.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Bollullo → Puerto Cruz (10 min)</div>
+                    <div>
+                        <span class="time-tag">17:30 - 20:00</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Puerto de la Cruz</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-book"></i> <strong>Escaleras Agatha Christie:</strong> Títulos de sus obras pintados.</div>
+                            <div class="point-item"><i class="fas fa-anchor"></i> <strong>Plaza del Charco:</strong> El alma del puerto para tapear.</div>
+                            <div class="point-item"><i class="fas fa-palette"></i> <strong>Barrio de la Ranilla:</strong> Murales de arte urbano.</div>
+                        </div>
+                    </div>
+                    <div class="night-plan">
+                        <div class="font-bold border-b border-white/20 mb-2 pb-1 text-sky-300"><i class="fas fa-moon mr-2"></i>Plan de Noche</div>
+                        Cenar en el <strong>Muelle Pesquero</strong> (pescado fresco) y paseo por San Telmo. El hotel está a menos de 5-10 min de esta zona.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÍA 2: JUEVES - ANAGA, CUEVAS Y TEIDE -->
+        <section id="d2" class="day-section hidden space-y-4">
+            <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-2xl p-4 text-white shadow-lg">
+                <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">
+                    <span>De la Selva al Volcán</span>
+                    <span>12 de Marzo</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-white/20 pb-3">
+                    <span class="text-2xl font-bold">09:00h <small class="text-[10px] opacity-70">Salida</small></span>
+                    <span class="text-2xl font-bold text-emerald-200">~21:00h <small class="text-[10px] opacity-70">Llegada</small></span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('m2')" class="w-full flex justify-between items-center p-4 bg-emerald-50/40">
+                    <div class="text-left text-sm font-bold text-emerald-800 uppercase">
+                        <i class="fas fa-leaf mr-1"></i> Mañana: Macizo de Anaga
+                    </div>
+                    <i class="fas fa-chevron-down text-emerald-300 rotate-icon" id="icon-m2"></i>
+                </button>
+                <div id="m2" class="accordion-content px-4 py-4 space-y-4 border-t border-emerald-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Hotel → Anaga/Cruz del Carmen (50 min)</div>
+                    <div>
+                        <span class="time-tag">10:00 - 12:30</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Ruta de los Miradores</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-shoe-prints"></i> <strong>Sendero de los Sentidos:</strong> 30 min caminando.</div>
+                            <div class="point-item"><i class="fas fa-mountain"></i> <strong>Pico del Inglés:</strong> Panorámicas brutales.</div>
+                            <div class="point-item"><i class="fas fa-magic"></i> <strong>Túnel de las Hadas:</strong> Foto icónica en la carretera.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Anaga → Bocacangrejo (45 min)</div>
+                    <div>
+                        <span class="time-tag">13:15 - 14:15</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Bocacangrejo</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-house-chimney-window"></i> Casas pintadas y cuevas. </div>
+                            <div class="point-item"><i class="fas fa-heart"></i> El rincón de los corazones.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('t2')" class="w-full flex justify-between items-center p-4 bg-orange-50/40">
+                    <div class="text-left text-sm font-bold text-orange-800 uppercase">
+                        <i class="fas fa-volcano mr-1"></i> Tarde: Playa y Teide
+                    </div>
+                    <i class="fas fa-chevron-down text-orange-300 rotate-icon" id="icon-t2"></i>
+                </button>
+                <div id="t2" class="accordion-content px-4 py-4 space-y-4 border-t border-orange-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Bocacangrejo → La Tejita (40 min)</div>
+                    <div>
+                        <span class="time-tag">15:00 - 17:00</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Playa de la Tejita</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-sun"></i> Arena dorada con la <strong>Montaña Roja</strong>.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">La Tejita → Recta Teide/Chío (55 min)</div>
+                    <div>
+                        <span class="time-tag">18:00 - 19:30</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Ruta Panorámica del Teide</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-road"></i> <strong>Recta de la Carretera:</strong> Cerca de Boca Tauce.</div>
+                            <div class="point-item"><i class="fas fa-cloud"></i> <strong>Mirador de Ayosa:</strong> Vistas al mar de nubes.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Ayosa → Hotel (45 min)</div>
+                    <div class="night-plan">
+                        <div class="font-bold border-b border-white/20 mb-2 pb-1 text-orange-300"><i class="fas fa-moon mr-2"></i>Cena Guachinche</div>
+                        Recomiendo bajar por La Esperanza y cenar en un Guachinche por la zona de <strong>Santa Úrsula</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÍA 3: VIERNES - NOROESTE ÉPICO -->
+        <section id="d3" class="day-section hidden space-y-4">
+            <div class="bg-gradient-to-br from-blue-700 to-blue-900 rounded-2xl p-4 text-white shadow-lg">
+                <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">
+                    <span>Barrancos y Charcos</span>
+                    <span>13 de Marzo</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-white/20 pb-3">
+                    <span class="text-2xl font-bold">08:45h <small class="text-[10px] opacity-70">Salida</small></span>
+                    <span class="text-2xl font-bold text-blue-200">~20:00h <small class="text-[10px] opacity-70">Llegada</small></span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('m3')" class="w-full flex justify-between items-center p-4 bg-red-50/40">
+                    <div class="text-left text-sm font-bold text-red-800 uppercase">
+                        <i class="fas fa-location-arrow mr-1"></i> Mañana: Masca y Costa
+                    </div>
+                    <i class="fas fa-chevron-down text-red-300 rotate-icon" id="icon-m3"></i>
+                </button>
+                <div id="m3" class="accordion-content px-4 py-4 space-y-4 border-t border-red-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Hotel → Masca (65 min)</div>
+                    <div>
+                        <span class="time-tag">10:00 - 11:30</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Caserío de Masca</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-mountain-city"></i> El pueblo más fotogénico de Canarias.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Masca → Garachico (35 min)</div>
+                    <div>
+                        <span class="time-tag">12:15 - 14:15</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Garachico</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-water"></i> <strong>El Caletón:</strong> Piscinas de lava natural.</div>
+                            <div class="point-item"><i class="fas fa-fort-awesome"></i> Historia y calles empedradas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <button onclick="toggleAccordion('t3')" class="w-full flex justify-between items-center p-4 bg-sky-50/40">
+                    <div class="text-left text-sm font-bold text-sky-800 uppercase">
+                        <i class="fas fa-droplet mr-1"></i> Tarde: El Drago y el Charco
+                    </div>
+                    <i class="fas fa-chevron-down text-sky-300 rotate-icon" id="icon-t3"></i>
+                </button>
+                <div id="t3" class="accordion-content px-4 py-4 space-y-4 border-t border-sky-50">
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Garachico → Icod (15 min)</div>
+                    <div>
+                        <span class="time-tag">14:30 - 16:00</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Icod de los Vinos</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-seedling"></i> <strong>Drago Milenario:</strong> Árbol legendario.</div>
+                            <div class="point-item"><i class="fas fa-camera-retro"></i> Foto desde la Plaza de la Pila.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Icod → Charco de la Laja (20 min)</div>
+                    <div>
+                        <span class="time-tag">16:30 - 18:30</span>
+                        <h4 class="font-bold text-slate-800 text-[14px]">Charco De La Laja</h4>
+                        <div class="mt-2">
+                            <div class="point-item"><i class="fas fa-swimming-pool"></i> Relax en San Juan de la Rambla.</div>
+                        </div>
+                    </div>
+                    <div class="drive-step text-[10px] font-bold text-sky-600 italic">Charco → Hotel (25 min)</div>
+                    <div class="night-plan">
+                        <div class="font-bold border-b border-white/20 mb-2 pb-1 text-blue-200"><i class="fas fa-moon mr-2"></i>Noche de Despedida</div>
+                        Cena por las calles peatonales cerca de la <strong>Iglesia de la Peña de Francia</strong> en el Puerto.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÍA 4: SÁBADO - DESPEDIDA -->
+        <section id="d4" class="day-section hidden space-y-4">
+            <div class="bg-gradient-to-br from-purple-700 to-indigo-900 rounded-2xl p-4 text-white shadow-lg">
+                <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">
+                    <span>Patrimonio y Vuelo</span>
+                    <span>14 de Marzo</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-white/20 pb-3">
+                    <span class="text-2xl font-bold">09:30h <small class="text-[10px] opacity-70">Salida</small></span>
+                    <span class="text-2xl font-bold text-purple-200">16:00h <small class="text-[10px] opacity-70">Avión</small></span>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                <div class="drive-step text-[10px] font-bold text-sky-600 italic">Hotel → La Laguna (30 min)</div>
+                <h4 class="font-bold text-slate-800 mb-2 text-[14px]">San Cristóbal de La Laguna</h4>
+                <div class="mt-2 space-y-4">
+                    <div class="point-item"><i class="fas fa-map"></i> <strong>Centro Peatonal:</strong> Ciudad Patrimonio de la Humanidad.</div>
+                    <div class="point-item"><i class="fas fa-bag-shopping"></i> Compras en el Mercado de La Laguna.</div>
+                </div>
+                <div class="drive-step text-[10px] font-bold text-sky-600 italic">La Laguna → Aeropuerto (5 min)</div>
+                <div class="mt-6 bg-red-100 p-4 rounded-xl border border-red-200 text-center">
+                    <p class="text-red-700 font-bold uppercase text-[12px]">Entrega coche TFN: 14:00h</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GASTRO & TIPS -->
+        <section id="gastronomia" class="day-section hidden space-y-6 pb-10">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter">Guía Gastro & Tips 🍴</h2>
             
-            <div class="flex gap-2 overflow-x-auto pb-4 mb-2 sticky top-[88px] bg-slate-50/90 backdrop-blur-sm z-40 no-scrollbar">
-                <button onclick="showDay(1)" id="btn-day-1" class="nav-btn active flex-shrink-0 px-5 py-2.5 rounded-2xl bg-white shadow-sm border text-xs font-bold transition-all uppercase">Mié 11</button>
-                <button onclick="showDay(2)" id="btn-day-2" class="nav-btn flex-shrink-0 px-5 py-2.5 rounded-2xl bg-white shadow-sm border text-xs font-bold transition-all uppercase">Jue 12</button>
-                <button onclick="showDay(3)" id="btn-day-3" class="nav-btn flex-shrink-0 px-5 py-2.5 rounded-2xl bg-white shadow-sm border text-xs font-bold transition-all uppercase">Vie 13</button>
-                <button onclick="showDay(4)" id="btn-day-4" class="nav-btn flex-shrink-0 px-5 py-2.5 rounded-2xl bg-white shadow-sm border text-xs font-bold transition-all uppercase">Sáb 14</button>
-            </div>
-
-            <!-- DÍA 1 (MIÉRCOLES) -->
-            <div id="day-1" class="day-content active space-y-4">
-                <div class="departure-banner shadow-md">
-                    <p class="text-[10px] uppercase tracking-widest text-orange-200 font-bold mb-1">Aterrizaje y Noroeste</p>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-plane-arrival text-xl text-orange-400"></i>
-                        <h3 class="font-bold text-lg">Llegada TFN: 09:15 AM</h3>
-                    </div>
+            <div class="grid grid-cols-1 gap-4">
+                <!-- Comida -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h5 class="font-bold text-sm mb-3 text-sky-600 border-b pb-1 uppercase tracking-wider">🥘 Comida Típica</h5>
+                    <ul class="text-xs space-y-3 text-slate-600">
+                        <li><strong>Papas arrugadas con Mojo:</strong> El clásico. Probad el rojo (picante suave) y el verde (cilantro).</li>
+                        <li><strong>Ropa Vieja Canaria:</strong> Un guiso de garbanzos, carne y verduras delicioso.</li>
+                        <li><strong>Queso Asado:</strong> Generalmente de cabra, servido caliente con mojo.</li>
+                        <li><strong>Carne de Fiesta:</strong> Dados de cerdo adobados en especias.</li>
+                    </ul>
                 </div>
 
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mañana • Tradición</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Icod de los Vinos</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 40 min desde Aeropuerto</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">10:30 - 11:45</p>
-                            <p class="timeline-text">Imprescindibles en Icod:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Parque del Drago:</strong> El árbol milenario (entrada pagada o verlo desde la plaza).</li>
-                                <li><span class="accent-dot"></span> <strong>Plaza de la Pila:</strong> Una de las más bonitas y tranquilas.</li>
-                                <li><span class="accent-dot"></span> <strong>Museo Malvasía:</strong> Cata rápida de vinos locales.</li>
-                            </ul>
-                        </div>
-                    </div>
+                <!-- Bebida -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h5 class="font-bold text-sm mb-3 text-amber-600 border-b pb-1 uppercase tracking-wider">🍷 Bebidas</h5>
+                    <ul class="text-xs space-y-3 text-slate-600">
+                        <li><strong>Barraquito:</strong> Café en capas con leche condensada, Licor 43, canela y limón. ¡Obligatorio!</li>
+                        <li><strong>Vinos de Abona o Icod:</strong> Los vinos volcánicos tienen un sabor único.</li>
+                        <li><strong>Appletiser:</strong> Refresco de manzana 100% natural, muy canario.</li>
+                        <li><strong>Ronmiel:</strong> Chupito de ron con miel para terminar la comida.</li>
+                    </ul>
                 </div>
 
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mediodía • Mar y Sal</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Garachico & Almuerzo</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 15 min desde Icod</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">12:00 - 15:15</p>
-                            <p class="timeline-text">Explorando Garachico:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>El Caletón:</strong> Piscinas naturales formadas por la lava.</li>
-                                <li><span class="accent-dot"></span> <strong>Castillo San Miguel:</strong> Pequeña fortaleza junto al mar.</li>
-                                <li><span class="accent-dot"></span> <strong>Rest. Los Pinos:</strong> Ideal para pescado fresco o arroz.</li>
-                            </ul>
-                        </div>
-                    </div>
+                <!-- Postres -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h5 class="font-bold text-sm mb-3 text-rose-600 border-b pb-1 uppercase tracking-wider">🍰 Postres & Dulces</h5>
+                    <ul class="text-xs space-y-3 text-slate-600">
+                        <li><strong>Quesillo:</strong> Parecido al flan pero con una textura más densa por la leche condensada.</li>
+                        <li><strong>Polvito Uruguayo:</strong> (Muy común en Tenerife) Galleta, dulce de leche, nata y merengue.</li>
+                        <li><strong>Truchas de Batata:</strong> Empanadillas dulces rellenas (típicas de navidad pero se encuentran).</li>
+                        <li><strong>Frangollo:</strong> Postre tradicional a base de harina de millo (maíz).</li>
+                    </ul>
                 </div>
 
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tarde • Fin del Mundo</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Punta de Teno</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 25 min desde Garachico</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">15:45 - 17:30</p>
-                            <p class="timeline-text">El paisaje más salvaje:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Faro de Teno:</strong> Foto icónica con el acantilado.</li>
-                                <li><span class="accent-dot"></span> <strong>Vistas Gigantes:</strong> Mirador lateral hacia los acantilados de 600m.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-car-side"></i> 55 min de vuelta al Hotel</div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-house"></i> Llegada Hotel: ~18:45</div>
-                    </div>
+                <!-- Tips Extra -->
+                <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                    <h5 class="font-bold text-sm mb-2 text-indigo-700 uppercase tracking-widest"><i class="fas fa-lightbulb mr-2"></i>Tips de Oro</h5>
+                    <ul class="text-xs space-y-2 text-indigo-900">
+                        <li>🚗 <strong>Aparcar en Masca:</strong> Muy difícil. Si podéis, llegad 15 min antes de las 10:00.</li>
+                        <li>🌊 <strong>Mareas:</strong> Mirad la tabla de mareas para el Charco de la Laja; si el mar está muy fuerte, es peligroso.</li>
+                        <li>⛽ <strong>Gasolineras:</strong> "Disa" o "PCAN" suelen tener buenos precios.</li>
+                        <li>🧥 <strong>Maletero:</strong> No dejéis nada a la vista en parkings de miradores aislados.</li>
+                    </ul>
                 </div>
             </div>
+        </section>
 
-            <!-- DÍA 2 (JUEVES) -->
-            <div id="day-2" class="day-content space-y-4">
-                <div class="departure-banner shadow-md">
-                    <p class="text-[10px] uppercase tracking-widest text-orange-200 font-bold mb-1">Día de Selva y Mar</p>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-leaf text-xl text-orange-400"></i>
-                        <h3 class="font-bold text-lg">Macizo de Anaga</h3>
-                    </div>
-                </div>
-
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mañana • Bosque Encantado</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Cruz del Carmen</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 50 min desde Hotel</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">10:00 - 13:00</p>
-                            <p class="timeline-text">Inmersión en Anaga:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Sendero de los Sentidos:</strong> Paseo corto y mágico entre bruma.</li>
-                                <li><span class="accent-dot"></span> <strong>Pico del Inglés:</strong> El mirador más famoso de la cordillera.</li>
-                                <li><span class="accent-dot"></span> <strong>Túnel de Hadas:</strong> Camino flanqueado por árboles entrelazados.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tarde • La Costa Brava</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Benijo & Santa Cruz</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 35 min (Curvas) hasta Benijo</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">13:30 - 17:30</p>
-                            <p class="timeline-text">Relax en el norte:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Almuerzo:</strong> Casa África (Taganana) - Pulpo y papas obligatorios.</li>
-                                <li><span class="accent-dot"></span> <strong>Playa de Benijo:</strong> La playa más fotogénica de la isla.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 45 min hasta Sta. Cruz</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">18:30 - 20:30</p>
-                            <p class="timeline-text">Cierre en la capital:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Auditorio:</strong> La obra de Calatrava frente al mar.</li>
-                                <li><span class="accent-dot"></span> <strong>Calle la Noria:</strong> Para una cena o copa animada.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-car-side"></i> 35 min de vuelta al Hotel</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DÍA 3 (VIERNES) -->
-            <div id="day-3" class="day-content space-y-4">
-                <div class="departure-banner shadow-md">
-                    <p class="text-[10px] uppercase tracking-widest text-orange-200 font-bold mb-1">Caseríos y Pueblos Nobles</p>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-mountain text-xl text-orange-400"></i>
-                        <h3 class="font-bold text-lg">Masca & La Orotava</h3>
-                    </div>
-                </div>
-
-                <div class="location-card bg-orange-50 p-5 rounded-3xl border border-orange-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wider">Mañana • El Caserío</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Masca</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-orange-400"></i>
-                    </div>
-                    <div class="details border-t border-orange-200 mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 1h 10 min desde Hotel</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">10:00 - 12:00</p>
-                            <p class="timeline-text">Visita obligada:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>El Caserío:</strong> Arquitectura canaria al borde del abismo.</li>
-                                <li><span class="accent-dot"></span> <strong>Mirador de Cherfe:</strong> Las mejores fotos de la carretera.</li>
-                                <li><span class="accent-dot"></span> <strong>Zumo de Cactus:</strong> Probadlo en cualquiera de los bares locales.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mediodía • Nobleza</span>
-                            <h3 class="font-bold text-slate-800 text-lg">La Orotava</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 55 min desde Masca</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">13:15 - 16:00</p>
-                            <p class="timeline-text">Casco Histórico:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Casa de los Balcones:</strong> Joya de la artesanía y balcones de madera.</li>
-                                <li><span class="accent-dot"></span> <strong>Jardines Victoria:</strong> Vistas increíbles de la ciudad y el Teide.</li>
-                                <li><span class="accent-dot"></span> <strong>Almuerzo:</strong> Guachinche el Pino (autenticidad total).</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tarde • Norte Profundo</span>
-                            <h3 class="font-bold text-slate-800 text-lg">Bollullo & Puerto Cruz</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 15 min desde La Orotava</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">16:15 - 18:30</p>
-                            <p class="timeline-text">Relax volcánico:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Playa del Bollullo:</strong> Arena negra pura y salvaje.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 10 min hasta Puerto Cruz</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">18:45 - 21:00</p>
-                            <p class="timeline-text">Ciudad turística con encanto:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Barrio de la Ranilla:</strong> Murales y restaurantes modernos.</li>
-                                <li><span class="accent-dot"></span> <strong>Lago Martiánez:</strong> Piscinas de César Manrique.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-car-side"></i> 12 min de vuelta al Hotel</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DÍA 4 (SÁBADO) -->
-            <div id="day-4" class="day-content space-y-4">
-                <div class="departure-banner shadow-md">
-                    <p class="text-[10px] uppercase tracking-widest text-orange-200 font-bold mb-1">Últimas Compras y Vuelo</p>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-plane-departure text-xl text-orange-400"></i>
-                        <h3 class="font-bold text-lg">La Laguna Patrimonio</h3>
-                    </div>
-                </div>
-
-                <div class="location-card bg-white p-5 rounded-3xl shadow-sm border border-slate-100" onclick="toggleCard(this)">
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Mañana • Universidad y Color</span>
-                            <h3 class="font-bold text-slate-800 text-lg">La Laguna</h3>
-                        </div>
-                        <i class="fa-solid fa-chevron-down chevron text-slate-300"></i>
-                    </div>
-                    <div class="details border-t border-dashed mt-4">
-                        <div class="drive-tag"><i class="fa-solid fa-car"></i> 25 min desde Hotel</div>
-                        <div class="timeline-item">
-                            <p class="timeline-time">10:00 - 13:30</p>
-                            <p class="timeline-text">La despedida perfecta:</p>
-                            <ul class="poi-list">
-                                <li><span class="accent-dot"></span> <strong>Calle San Agustín:</strong> Casas señoriales de colores.</li>
-                                <li><span class="accent-dot"></span> <strong>Makika & Co:</strong> Brunch en su patio secreto.</li>
-                                <li><span class="accent-dot"></span> <strong>Catedral:</strong> Centro neurálgico del casco histórico.</li>
-                            </ul>
-                        </div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-car-side"></i> 10 min hasta TFN</div>
-                        <div class="drive-tag hotel-tag"><i class="fa-solid fa-key"></i> Entrega Coche: 14:15</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- PÁGINA: INFO & TIPS -->
-        <div id="page-info" class="page p-6 space-y-8">
-            
-            <!-- SECCIÓN GASTRONOMÍA -->
-            <section class="space-y-4">
-                <h2 class="text-xl font-bold text-[#1d3124] flex items-center gap-2">
-                    <i class="fa-solid fa-utensils text-[#ff7f50]"></i> Diccionario de Sabores
-                </h2>
-                
-                <div class="space-y-4">
-                    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm tip-card">
-                        <h3 class="font-bold text-sm text-[#1d3124] mb-2 uppercase tracking-wide">Comida (Salado)</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            <strong>Papas Arrugadas:</strong> Con mojo rojo (picante suave) o verde (cilantro).<br>
-                            <strong>Queso Asado:</strong> Con mojo y miel de palma. Imprescindible.<br>
-                            <strong>Gofio Escaldado:</strong> Puré de cereal con caldo de pescado. Muy tradicional.<br>
-                            <strong>Carne Fiesta:</strong> Dados de cerdo adobados y fritos.
-                        </p>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm tip-card" style="border-color: #3b82f6;">
-                        <h3 class="font-bold text-sm text-[#1d3124] mb-2 uppercase tracking-wide">Bebida</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            <strong>Barraquito:</strong> Café con capas: leche condensada, licor 43, café, leche, espuma, limón y canela.<br>
-                            <strong>Vino de Icod:</strong> Tintos y blancos de la zona norte.
-                        </p>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm tip-card" style="border-color: #ec4899;">
-                        <h3 class="font-bold text-sm text-[#1d3124] mb-2 uppercase tracking-wide">Postres y Dulces</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            <strong>Frangollo:</strong> Postre de leche, harina de millo, pasas y almendras.<br>
-                            <strong>Polvito Uruguayo:</strong> El rey de los postres (galleta, dulce de leche y merengue).
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN TIPS SUPERVIVENCIA -->
-            <section class="space-y-4">
-                <h2 class="text-xl font-bold text-[#1d3124] flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-[#ff7f50]"></i> Tips de Supervivencia
-                </h2>
-                <div class="grid grid-cols-1 gap-3">
-                    <div class="bg-white p-4 rounded-2xl border border-slate-100 flex gap-4">
-                        <i class="fa-solid fa-cloud-sun text-orange-400 mt-1"></i>
-                        <div>
-                            <h4 class="font-bold text-sm">El "Microclima"</h4>
-                            <p class="text-[11px] text-slate-500">En el norte puedes tener 22°C y sol, y en 20 min en Anaga bajar a 14°C con niebla. Vestid en capas.</p>
-                        </div>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-100 flex gap-4">
-                        <i class="fa-solid fa-gas-pump text-blue-400 mt-1"></i>
-                        <div>
-                            <h4 class="font-bold text-sm">Gasolina y Parking</h4>
-                            <p class="text-[11px] text-slate-500">Llenad el depósito antes de subir a Anaga o Teno. En La Laguna, mejor usad parking de pago.</p>
-                        </div>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-100 flex gap-4">
-                        <i class="fa-solid fa-water text-cyan-400 mt-1"></i>
-                        <div>
-                            <h4 class="font-bold text-sm">Mareas en Benijo</h4>
-                            <p class="text-[11px] text-slate-500">Benijo es peligrosa con marea alta porque la arena desaparece. Mirad la tabla de mareas.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
     </main>
 
-    <!-- Barra Navegación -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t p-4 flex justify-around shadow-[0_-5px_15px_rgba(0,0,0,0.05)] z-50">
-        <button onclick="showPage('itinerary')" id="nav-itinerary" class="tab-btn active flex flex-col items-center px-6 transition-all">
-            <i class="fa-solid fa-calendar-day text-lg"></i>
-            <span class="text-[9px] uppercase font-bold mt-1">Itinerario</span>
+    <!-- Navegación -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-200 px-6 pt-3 pb-8 flex justify-around items-center z-50">
+        <button onclick="showDay('d1', document.querySelector('.day-tab'))" id="nav-ruta" class="nav-btn text-sky-600 flex flex-col items-center">
+            <i class="fas fa-route text-lg"></i>
+            <span class="text-[9px] font-bold mt-1 uppercase">Ruta</span>
         </button>
-        <button onclick="showPage('info')" id="nav-info" class="tab-btn flex flex-col items-center px-6 transition-all">
-            <i class="fa-solid fa-lightbulb text-lg"></i>
-            <span class="text-[9px] uppercase font-bold mt-1">Guía & Tips</span>
+        <button onclick="showSection('gastronomia', this)" id="nav-comer" class="nav-btn text-slate-400 flex flex-col items-center">
+            <i class="fas fa-utensils text-lg"></i>
+            <span class="text-[9px] font-bold mt-1 uppercase">Gastro & Tips</span>
         </button>
     </nav>
 
     <script>
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('page-' + pageId).classList.add('active');
-            document.getElementById('nav-' + pageId).classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            const isOpen = content.classList.contains('open');
+            
+            if (isOpen) {
+                content.classList.remove('open');
+                icon.classList.remove('rotated');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('rotated');
+            }
         }
-
-        function showDay(day) {
-            document.querySelectorAll('.day-content').forEach(d => d.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('day-' + day).classList.add('active');
-            document.getElementById('btn-day-' + day).classList.add('active');
-            document.querySelectorAll('.location-card').forEach(c => c.classList.remove('open'));
+        function showDay(dayId, btn) {
+            document.querySelectorAll('.day-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(dayId).classList.remove('hidden');
+            document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('tab-active'));
+            if(btn) btn.classList.add('tab-active');
+            updateNavColors('nav-ruta');
+            window.scrollTo({top: 0, behavior: 'smooth'});
         }
-
-        function toggleCard(card) {
-            const isOpen = card.classList.contains('open');
-            if(isOpen) card.classList.remove('open');
-            else card.classList.add('open');
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.day-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            updateNavColors(btn.id);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        function updateNavColors(activeId) {
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('text-sky-600');
+                b.classList.add('text-slate-400');
+            });
+            document.getElementById(activeId).classList.add('text-sky-600');
+            document.getElementById(activeId).classList.remove('text-slate-400');
         }
     </script>
 </body>
